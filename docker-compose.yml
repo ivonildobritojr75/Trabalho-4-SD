@@ -1,0 +1,38 @@
+version: "3.8"
+services:
+  master:
+    build: .
+    container_name: master
+    environment:
+      - SERVICE=master
+    ports:
+      - "8000:8000"
+    depends_on:
+      - slave_letras
+      - slave_numeros
+    networks:
+      - distnet
+
+  slave_letras:
+    build: .
+    container_name: slave_letras
+    environment:
+      - SERVICE=slave_letras
+    ports:
+      - "8001:8001"
+    networks:
+      - distnet
+
+  slave_numeros:
+    build: .
+    container_name: slave_numeros
+    environment:
+      - SERVICE=slave_numeros
+    ports:
+      - "8002:8002"
+    networks:
+      - distnet
+
+networks:
+  distnet:
+    driver: bridge
